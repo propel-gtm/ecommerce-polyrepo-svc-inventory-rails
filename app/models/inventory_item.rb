@@ -71,7 +71,7 @@ class InventoryItem < ApplicationRecord
   end
 
   def in_stock?
-    quantity_available.positive?
+    backorderable? || quantity_available.positive?
   end
 
   def low_stock?
