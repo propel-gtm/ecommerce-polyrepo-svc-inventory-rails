@@ -17,7 +17,7 @@ module Api
         @items = @items.out_of_stock if params[:out_of_stock] == "true"
 
         # Pagination
-        @items = @items.page(params[:page]).per(params[:per_page] || 25)
+        @items = @items.page(params[:page]).per(params[:per_page] || 50)
 
         response.headers["X-Total-Count"] = @items.total_count.to_s
         response.headers["X-Page"] = @items.current_page.to_s
